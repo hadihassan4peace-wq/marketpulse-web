@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import apiClient from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import PasswordInput from '../components/PasswordInput';
 
 export default function RegisterPage() {
   const [name, setName] = useState('');
@@ -21,7 +22,7 @@ export default function RegisterPage() {
 
     try {
       await apiClient.post('/auth/register', { name, email, password });
-      
+
       const loginResponse = await apiClient.post('/auth/login', { email, password });
       login(loginResponse.data.data.user, loginResponse.data.data.token);
 
@@ -49,7 +50,7 @@ export default function RegisterPage() {
         </div>
         <div className="form-group">
           <label>Password</label>
-          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          <PasswordInput value={password} onChange={setPassword} />
         </div>
         <button type="submit" disabled={loading}>
           {loading ? 'Registering...' : 'Register'}

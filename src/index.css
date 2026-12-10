@@ -95,4 +95,27 @@ input, select {
   display: block;
   margin-bottom: 0.3rem;
   font-weight: 500;
+}.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 2.75rem;
+}
+
+.toggle-visibility {
+  position: absolute;
+  right: 0.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  color: #57534e;
+  padding: 0.4rem;
+  display: flex;
+  align-items: center;
+}
+
+.toggle-visibility:hover {
+  background: transparent;
+  color: #166534;
 }
