@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import apiClient from '../api/client';
+import UserApprovals from '../components/UserApprovals';
 
 export default function AdminPage() {
   const [marketName, setMarketName] = useState('');
@@ -48,6 +49,7 @@ export default function AdminPage() {
   return (
     <div>
       <h2>Admin Panel</h2>
+      <UserApprovals />
 
       <div className="card">
         <h3>Add a Market</h3>

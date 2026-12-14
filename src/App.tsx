@@ -2,12 +2,12 @@ import { Routes, Route, Link, useNavigate } from 'react-router-dom';
 import MarketsPage from './pages/MarketsPage';
 import RegisterPage from './pages/RegisterPage';
 import LoginPage from './pages/LoginPage';
-import { useAuth } from './context/AuthContext';
 import SubmitReportPage from './pages/SubmitReportPage';
 import StatsPage from './pages/StatsPage';
-import ProtectedRoute from './components/ProtectedRoute';
 import AdminPage from './pages/AdminPage';
-
+import AddMarketPage from './pages/AddMarketPage';
+import ProtectedRoute from './components/ProtectedRoute';
+import { useAuth } from './context/AuthContext';
 
 function App() {
   const { user, logout } = useAuth();
@@ -28,6 +28,7 @@ function App() {
           <>
             <span>Hi, {user.name}</span>
             <Link to="/submit">Submit Price</Link>
+            <Link to="/add-market">Add Market</Link>
             {user.role === 'ADMIN' && <Link to="/admin">Admin</Link>}
             <button onClick={handleLogout}>Logout</button>
           </>
@@ -41,11 +42,12 @@ function App() {
       <div className="container">
         <Routes>
           <Route path="/" element={<MarketsPage />} />
+          <Route path="/stats" element={<StatsPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/admin" element={<ProtectedRoute adminOnly><AdminPage /></ProtectedRoute>} />
           <Route path="/submit" element={<ProtectedRoute><SubmitReportPage /></ProtectedRoute>} />
-<Route path="/stats" element={<StatsPage />} />
+          <Route path="/add-market" element={<ProtectedRoute><AddMarketPage /></ProtectedRoute>} />
+          <Route path="/admin" element={<ProtectedRoute adminOnly><AdminPage /></ProtectedRoute>} />
         </Routes>
       </div>
     </div>

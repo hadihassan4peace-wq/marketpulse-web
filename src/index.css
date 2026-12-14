@@ -233,3 +233,32 @@ input:focus, select:focus {
     width: 100%;
   }
 }
+/* ---------- User approvals ---------- */
+.user-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.user-row:last-child {
+  border-bottom: none;
+}
+
+.user-row button {
+  padding: 0.45rem 1rem;
+  min-height: 0;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--line);
+}
+
+.btn-secondary:hover {
+  background: var(--danger-bg);
+}
