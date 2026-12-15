@@ -2,7 +2,6 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import apiClient from '../api/client';
-import { useAuth } from '../context/AuthContext';
 import PasswordInput from '../components/PasswordInput';
 
 export default function RegisterPage() {
@@ -12,7 +11,6 @@ export default function RegisterPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const { login } = useAuth();
   const navigate = useNavigate();
 
   async function handleSubmit(e: FormEvent) {
@@ -22,14 +20,10 @@ export default function RegisterPage() {
 
     try {
       await apiClient.post('/auth/register', { name, email, password });
-
-      const loginResponse = await apiClient.post('/auth/login', { email, password });
-      login(loginResponse.data.data.user, loginResponse.data.data.token);
-
-      navigate('/');
+      navigate(`/verify-email?email=${encodeURIComponent(email)}`);
     } catch (err: any) {
-      const message = err.response?.data?.message || 'Registration failed';
-      setError(message);
+      const detail = err.response?.data?.errors?.[0]?.message;
+      setError(detail || err.response?.data?.message || 'Registration failed');
     } finally {
       setLoading(false);
     }
@@ -53,7 +47,7 @@ export default function RegisterPage() {
           <PasswordInput value={password} onChange={setPassword} />
         </div>
         <button type="submit" disabled={loading}>
-          {loading ? 'Registering...' : 'Register'}
+          {loading ? 'Creating account...' : 'Register'}
         </button>
       </form>
       <p>Already have an account? <Link to="/login">Login</Link></p>

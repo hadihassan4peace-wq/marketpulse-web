@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import PasswordInput from '../components/PasswordInput';
 import type { FormEvent } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import apiClient from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import PasswordInput from '../components/PasswordInput';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -13,6 +13,8 @@ export default function LoginPage() {
 
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const notice = (location.state as { message?: string } | null)?.message;
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -25,8 +27,11 @@ export default function LoginPage() {
       login(user, token);
       navigate('/');
     } catch (err: any) {
-      const message = err.response?.data?.message || 'Login failed';
-      setError(message);
+      if (err.response?.data?.code === 'EMAIL_NOT_VERIFIED') {
+        navigate(`/verify-email?email=${encodeURIComponent(email)}`);
+        return;
+      }
+      setError(err.response?.data?.message || 'Login failed');
     } finally {
       setLoading(false);
     }
@@ -35,6 +40,7 @@ export default function LoginPage() {
   return (
     <div>
       <h2>Login</h2>
+      {notice && <p className="card">{notice}</p>}
       {error && <p className="error">{error}</p>}
       <form onSubmit={handleSubmit}>
         <div className="form-group">
@@ -49,6 +55,7 @@ export default function LoginPage() {
           {loading ? 'Logging in...' : 'Login'}
         </button>
       </form>
+      <p><Link to="/forgot-password">Forgot password?</Link></p>
       <p>Don't have an account? <Link to="/register">Register</Link></p>
     </div>
   );

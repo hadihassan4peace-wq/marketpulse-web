@@ -3,7 +3,7 @@
 The React frontend for **MarketPulse**, a crowdsourced local market price index for Nigerian markets. This app lets anyone browse live price trends, register and submit real price reports, and — for admins — manage which markets and commodities are tracked.
 
 **🔗 Live app:** https://marketpulse-web-rho.vercel.app/
-**🔗 Live API this app talks to:** https://marketpulse-api-6t20.onrender.com/api/v1/docs
+**🔗 Live API this app talks to:** https://marketpulse-api-7kds.onrender.com/api/v1/docs
 **🔧 Backend repo:** [marketpulse-api](https://github.com/hadihassan4peace-wq/marketpulse-api)
 
 <!-- Add screenshots here, e.g.: -->
@@ -43,7 +43,7 @@ npm install
 
 Create a `.env` file in the root:
 ```
-VITE_API_URL=https://marketpulse-api-6t20.onrender.com/api/v1
+VITE_API_URL=https://marketpulse-api-7kds.onrender.com/api/v1
 ```
 (or point it at `http://localhost:5000/api/v1` if you're also running the [backend](https://github.com/hadihassan4peace-wq/marketpulse-api) locally)
 
